@@ -1,0 +1,80 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Lean 4 pure-kernel proof of the [[24, 8, 6]]_2 quantum stabilizer code"
+  description: "Self-contained Lean 4.36.0 + Mathlib pure-kernel formalization (zero sorry, zero admit, zero native_decide, standard axioms only) certifying an explicit pure GF(4)-linear Hermitian self-orthogonal [[24, 8, 6]]_2 quantum stabilizer code (repeated-root even-m height-2 4-quasi-cyclic construction, m = 6). Proves H * H^dagger = 0 over GF(4), exact GF(4)-rank 8 (k = 8 logical qubits), purity and dual/logical minimum distance d >= 6 via Z_6 x GF(4)^* symmetry reduction and a balanced BST meet-in-the-middle rfl certificate over 2,557 weight-<=2 syndromes and 4,258 canonical weight-<=3 prefixes, and an explicit weight-6 logical witness in C^perp_H \\ C establishing exact distance d = 6."
+  authors:
+    - "Nakul Tiruviluamala"
+  license: "MIT"
+  responsible_maintainers:
+    - "Nakul Tiruviluamala"
+
+classification:
+  arxiv:
+    - "quant-ph"
+    - "cs.IT"
+    - "math.CO"
+  msc2020:
+    - "81P73"
+    - "94B05"
+    - "94B15"
+
+sources:
+  - title: "Original pure-kernel Lean 4 proof of the pure [[24, 8, 6]]_2 GF(4)-linear Hermitian quantum stabilizer code"
+    authors:
+      - "Nakul Tiruviluamala"
+    id: "https://github.com/theslyprofessor/qec-24-8-6-lean4"
+    type: "original-proof"
+    location: "Challenge.lean and Solution.lean"
+    relationship: "other"
+    author_endorsement: "participated"
+    note: "Author ORCID 0009-0006-0839-4667. Pure-kernel Lean 4.36.0 formalization proving H * H^dagger = 0 over GF(4), exact rank 8 (k = 8), purity and d >= 6 via Z_6 x GF(4)^* symmetry reduction + balanced BST meet-in-the-middle rfl certificate, and explicit weight-6 logical witness proving exact distance d = 6."
+  - title: "Quantum Error Correction via Codes over GF(4)"
+    authors:
+      - "A. R. Calderbank"
+      - "E. M. Rains"
+      - "P. W. Shor"
+      - "N. J. A. Sloane"
+    id: "IEEE Trans. Inform. Theory 44 (1998), 1369-1387"
+    type: "article"
+    location: "Theorem 2 (GF(4)-linear Hermitian self-orthogonal stabilizer construction)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Background source for the correspondence between GF(4)-linear Hermitian self-orthogonal [n, (n - k)/2] codes with dual minimum distance d and pure [[n, k, d]]_2 quantum stabilizer codes."
+  - title: "Bounds on the minimum distance of linear codes and quantum codes"
+    authors:
+      - "Markus Grassl"
+    id: "https://codetables.de"
+    type: "web post"
+    location: "Quantum codes over GF(2), n = 24, k = 8"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Background reference table compiling known parameter bounds for binary quantum stabilizer codes."
+
+status:
+  scope: "Proves the combined compared headline theorem QEC24_8_6.quantum_code_24_8_6_parameters (together with its five component theorems hermitian_self_orthogonal, stabilizer_full_rank, dual_min_distance_ge_six, logical_min_distance_ge_six, and witness_exact_distance_six) in Solution.lean without importing Challenge.lean, using only [propext, Classical.choice, Quot.sound] with zero sorry and zero native_decide."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "QEC24_8_6.quantum_code_24_8_6_parameters"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+
+review:
+  status: "unreviewed"
+  notes: "Not independently peer-reviewed."
+
+automation:
+  methods:
+    - method: "agent"
+      prompting_notes: "AI agents assisted with code search, Lean 4 pure-kernel BST certificate generation, tactic proof engineering, and Palomar repository packaging. The author (ORCID 0009-0006-0839-4667) directed the mathematical construction and proof architecture, reviewed all definitions, theorem statements, and citations, and verified the final Lean 4 kernel build and axiom audit."
